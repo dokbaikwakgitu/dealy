@@ -13,6 +13,7 @@
 - Never use `any`. Use explicit `interface` or `type` definitions (prefer `unknown` + narrowing when handling dynamic input).
 - Share domain types under `src/types/` (e.g., `Ticket`, `TicketPriority`, `TicketCategory`).
 - Validate all external/API and AI outputs at runtime (e.g., with Zod) before saving to the database.
+-Always use Zod schemas to validate all Server Action inputs instead of manual if-checks.
 
 ### Next.js & Caching
 
