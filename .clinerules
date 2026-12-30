@@ -1,0 +1,30 @@
+## Project Rules
+
+### Stack & Structure
+
+- Framework: Next.js (App Router) with `src/` directory and React Compiler enabled.
+- Language: TypeScript (strict mode).
+- Styling: Tailwind CSS.
+  Database: Supabase (PostgreSQL) using the official `@supabase/supabase-js` client with Row Level Security (RLS) enabled (no raw concatenated SQL).
+- Imports: Always use the `@/*` path alias instead of relative `../../` paths.
+
+### TypeScript Standards
+
+- Never use `any`. Use explicit `interface` or `type` definitions (prefer `unknown` + narrowing when handling dynamic input).
+- Share domain types under `src/types/` (e.g., `Ticket`, `TicketPriority`, `TicketCategory`).
+- Validate all external/API and AI outputs at runtime (e.g., with Zod) before saving to the database.
+
+### Next.js & Caching
+
+- Default to Server Components; only add `'use client'` when interactivity or browser hooks are required.
+- Use explicit `'use cache'` for cacheable data/components instead of assuming implicit caching.
+
+### AI & Security
+
+- Never hardcode API keys or database credentials—always read from `process.env`.
+- Keep all AI API calls and DB queries strictly on the server (API routes or Server Actions).
+
+### Code Style
+
+- Keep functions small, single-purpose, and readable.
+- Handle errors explicitly with clear, safe messages returned to the client.
