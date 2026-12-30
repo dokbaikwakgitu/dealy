@@ -1,37 +1,41 @@
 // Flow: Define the exact shape of your Supabase rows -> TypeScript catches typos when you read/write in data-service.ts or actions.ts.
-export type TicketStatus = 'open' | 'in_progress' | 'resolved' | 'closed';
+export type TicketStatus = 'Queued' | 'Ticketed' | 'Resolved';
 export type TicketPriority = 'queued' | 'urgent';
-export type AssetStatus = 'available' | 'assigned' | 'maintenance' | 'retired';
+export type TicketChannel = 'Slack' | 'Email' | 'Walk-up';
+export type StaffRole = 'Requester' | 'IT Specialist';
+export type AssetStatus = 'In' | 'Out';
 
 export interface Staff {
   id: string; // UUID
-  name: string;
+  staff_id: string; // e.g. NG-2084
+  full_name: string;
   email: string;
-  department: string;
-  role: string;
+  role: StaffRole;
   created_at: string;
 }
 
 export interface Ticket {
-  id: string; 
-  title: string;
-  description: string;
-  status: TicketStatus;
+  id: string;
+  msg_code: string; // e.g. MSG-401
+  ticket_code: string | null; // e.g. TKT-1088
+  channel: TicketChannel;
+  subject: string;
+  body: string;
   priority: TicketPriority;
-  requester_id: string | null; 
-  assignee_id: string | null; 
+  status: TicketStatus;
+  requester_id: string; // staff UUID
+  assignee_id: string | null; // staff UUID
   created_at: string;
-  updated_at?: string;
 }
 
 export interface Asset {
-  id: string; 
+  id: string;
+  asset_tag: string; // e.g. AST-4012
   name: string;
-  asset_tag: string;
-  category: string;
+  serial_number: string;
   status: AssetStatus;
-  assigned_to: string | null; 
-  serial_number?: string;
-  purchase_date?: string;
+  custodian_note: string;
+  assigned_staff_id: string | null; // staff UUID
+  last_audited: string;
   created_at: string;
 }

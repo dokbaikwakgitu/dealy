@@ -1,4 +1,3 @@
-// Flow: If a Server Component asks for tickets -> query Supabase ordered by newest first -> if error, throw to Next.js error boundary; else return typed Ticket[] array.
 import { supabase } from "./supabase";
 import type { Ticket, Asset } from "@/types";
 
@@ -16,7 +15,6 @@ export async function getTickets(): Promise<Ticket[]> {
   return data as Ticket[];
 }
 
-// Flow: If a detail page asks for one ticket by ID -> query single row -> if not found or error, return null (or throw) so the page can show a 404.
 export async function getTicketById(id: string): Promise<Ticket | null> {
   const { data, error } = await supabase
     .from("tickets")
@@ -32,7 +30,6 @@ export async function getTicketById(id: string): Promise<Ticket | null> {
   return data as Ticket;
 }
 
-// Flow: If a Server Component asks for assets -> query Supabase -> if error, throw; else return typed Asset[] array.
 export async function getAssets(): Promise<Asset[]> {
   const { data, error } = await supabase
     .from("assets")

@@ -1,25 +1,22 @@
-import { getAssets, getTickets } from "@/lib/data-service";
 import { Suspense } from "react";
-// import Image from "next/image";
 
-async function DataTest() {
-  const tickets = await getTickets();
-  const assets = await getAssets();
+import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
+import { Sidebar } from "@/components/dashboard/Sidebar";
+import { TicketsOverview } from "@/components/dashboard/TicketsOverview";
 
-  console.log(tickets);
-  console.log(assets);
-  return null;
-}
-
+// Flow: Server Component shell -> sidebar + header are static -> tickets stream inside <Suspense> while getTickets() resolves.
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <p>Check your vs code terminal!</p>
-        <Suspense>
-          <DataTest />
+    <div className="flex min-h-screen flex-col bg-surface font-sans text-on-surface lg:flex-row">
+      <Sidebar />
+      <main className="flex w-full max-w-[1440px] flex-1 flex-col gap-6 p-5 lg:p-6">
+        <DashboardHeader />
+        <Suspense fallback={<DashboardSkeleton />}>
+          <TicketsOverview />
         </Suspense>
       </main>
     </div>
   );
 }
+
