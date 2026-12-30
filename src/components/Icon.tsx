@@ -12,7 +12,8 @@ export type IconName =
   | "alert"
   | "check"
   | "plus"
-  | "clock";
+  | "clock"
+  | "x";
 
 // Flow: Map icon names to stroke path data -> server components render crisp inline SVGs without an icon font.
 const ICON_PATHS: Record<IconName, string[]> = {
@@ -54,6 +55,7 @@ const ICON_PATHS: Record<IconName, string[]> = {
   check: ["M22 11.08V12a10 10 0 1 1-5.93-9.14", "M22 4 12 14.01l-3-3"],
   plus: ["M12 5v14", "M5 12h14"],
   clock: ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M12 6v6l4 2"],
+  x: ["M18 6 6 18", "M6 6l12 12"],
 };
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {

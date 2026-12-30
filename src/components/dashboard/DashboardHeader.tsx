@@ -1,6 +1,9 @@
-import { Icon } from "@/components/Icon";
+import { CreateTicketModal } from "@/components/CreateTicketModal";
+import { getStaff } from "@/lib/staff-service";
 
-export function DashboardHeader() {
+export async function DashboardHeader() {
+  const staff = await getStaff();
+
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex max-w-2xl flex-col gap-1">
@@ -13,16 +16,7 @@ export function DashboardHeader() {
         </p>
       </div>
 
-      {/* Placeholder: the new-ticket form is wired up in a later step. */}
-      <button
-        type="button"
-        disabled
-        title="New ticket form coming soon"
-        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-colors duration-150 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        <Icon name="plus" className="h-4 w-4" />
-        New Ticket
-      </button>
+      <CreateTicketModal staff={staff} />
     </header>
   );
 }
