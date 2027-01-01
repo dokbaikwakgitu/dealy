@@ -12,7 +12,12 @@ export interface Staff {
   full_name: string;
   email: string;
   role: StaffRole;
+  department: string;
   created_at: string;
+}
+
+export interface StaffDirectoryEntry extends Staff {
+  assigned_assets: string[];
 }
 
 export interface Ticket {

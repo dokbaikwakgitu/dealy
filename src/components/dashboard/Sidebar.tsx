@@ -13,7 +13,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Message Queue", icon: "forum", href: "/messages" },
   { label: "Asset Table", icon: "devices" },
   { label: "Duplication Log", icon: "copy" },
-  { label: "Staff Directory", icon: "badge" },
+  { label: "Staff Directory", icon: "badge", href: "/staff" },
 ];
 
 const ITEM_BASE =
