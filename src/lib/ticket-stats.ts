@@ -2,7 +2,7 @@ import type { Ticket, TicketChannel, TicketPriority } from "@/types";
 
 export interface TicketStats {
   total: number;
-  queued: number;
+  messages: number;
   ticketed: number;
   resolved: number;
   urgent: number;
@@ -19,7 +19,7 @@ const PRIORITY_ORDER: Record<TicketPriority, number> = {
 export function summarizeTickets(tickets: Ticket[]): TicketStats {
   const stats: TicketStats = {
     total: 0,
-    queued: 0,
+    messages: 0,
     ticketed: 0,
     resolved: 0,
     urgent: 0,
@@ -31,9 +31,9 @@ export function summarizeTickets(tickets: Ticket[]): TicketStats {
     stats.channels[ticket.channel] += 1;
 
     if (ticket.priority === "urgent") stats.urgent += 1;
-    if (ticket.status === "Queued") stats.queued += 1;
-    if (ticket.status === "Ticketed") stats.ticketed += 1;
-    if (ticket.status === "Resolved") stats.resolved += 1;
+    if (ticket.status === "message") stats.messages += 1;
+    if (ticket.status === "ticketed") stats.ticketed += 1;
+    if (ticket.status === "resolved") stats.resolved += 1;
   }
 
   return stats;

@@ -1,13 +1,14 @@
 // Flow: Define the exact shape of your Supabase rows -> TypeScript catches typos when you read/write in data-service.ts or actions.ts.
-export type TicketStatus = 'Queued' | 'Ticketed' | 'Resolved';
+export type TicketStatus = 'message' | 'ticketed' | 'resolved';
+export type NewTicketStatus = 'message' | 'ticketed';
 export type TicketPriority = 'queued' | 'urgent';
 export type TicketChannel = 'Slack' | 'Email' | 'Walk-up';
 export type StaffRole = 'Requester' | 'IT Specialist';
 export type AssetStatus = 'In' | 'Out';
 
 export interface Staff {
-  id: string; // UUID
-  staff_id: string; // e.g. NG-2084
+  id: string; 
+  staff_id: string; 
   full_name: string;
   email: string;
   role: StaffRole;
@@ -16,26 +17,26 @@ export interface Staff {
 
 export interface Ticket {
   id: string;
-  msg_code: string; // e.g. MSG-401
-  ticket_code: string | null; // e.g. TKT-1088
+  msg_code: string; 
+  ticket_code: string | null; 
   channel: TicketChannel;
   subject: string;
   body: string;
   priority: TicketPriority;
   status: TicketStatus;
-  requester_id: string; // staff UUID
-  assignee_id: string | null; // staff UUID
+  requester_id: string; 
+  assignee_id: string | null; 
   created_at: string;
 }
 
 export interface Asset {
   id: string;
-  asset_tag: string; // e.g. AST-4012
+  asset_tag: string; 
   name: string;
   serial_number: string;
   status: AssetStatus;
   custodian_note: string;
-  assigned_staff_id: string | null; // staff UUID
+  assigned_staff_id: string | null;
   last_audited: string;
   created_at: string;
 }

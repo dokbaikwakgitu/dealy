@@ -1,27 +1,27 @@
 "use server";
 
-// Flow: Client submits ticket fields -> Zod safeParse validates them against the public.tickets constraints -> row inserted via Supabase -> revalidate "/" -> { success, error? } returned to the caller.
-// All writes live here; reads stay in data-service.ts.
-
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { supabase } from "@/lib/supabase";
+import type { TicketChannel, TicketPriority, TicketStatus } from "@/types";
 
-// Mirrors the CHECK constraints, nullability, and defaults of public.tickets.
-// Kept module-private: a "use server" file may only export async functions at runtime.
+const TICKET_COLUMNS = "id, status, msg_code, ticket_code";
+
+export interface TicketCodes {
+  id: string;
+  status: TicketStatus;
+  msg_code: string;
+  ticket_code: string | null;
+}
+
+export interface TicketActionResult {
+  success: boolean;
+  error?: string;
+  ticket?: TicketCodes;
+}
+
 const createTicketSchema = z.object({
-  msg_code: z
-    .string({ error: "Message code (msg_code) is required." })
-    .trim()
-    .min(1, "Message code (msg_code) is required."),
-  ticket_code: z
-    .string({ error: "Ticket code (ticket_code) must be text." })
-    .nullish()
-    .transform((value) => {
-      const trimmed = value?.trim() ?? "";
-      return trimmed === "" ? null : trimmed;
-    }),
   channel: z.enum(["Slack", "Email", "Walk-up"], {
     error: "Channel must be Slack, Email, or Walk-up.",
   }),
@@ -36,13 +36,13 @@ const createTicketSchema = z.object({
   priority: z
     .enum(["queued", "urgent"], { error: "Priority must be queued or urgent." })
     .nullish()
-    .transform((value) => value ?? "queued"), // column default
+    .transform((value) => value ?? "queued"),
   status: z
-    .enum(["Queued", "Ticketed", "Resolved"], {
-      error: "Status must be Queued, Ticketed, or Resolved.",
+    .enum(["message", "ticketed"], {
+      error: "New items can only start as message or ticketed.",
     })
     .nullish()
-    .transform((value) => value ?? "Queued"), // column default
+    .transform((value) => value ?? "message"),
   requester_id: z.uuid("Requester must be a valid staff UUID."),
   assignee_id: z
     .uuid("Assignee must be a valid staff UUID.")
@@ -52,15 +52,53 @@ const createTicketSchema = z.object({
 
 export type CreateTicketInput = z.input<typeof createTicketSchema>;
 
-export interface CreateTicketResult {
-  success: boolean;
-  error?: string;
+const updateTicketStatusSchema = z.object({
+  ticket_id: z.uuid("Ticket id must be a valid UUID."),
+  status: z.enum(["message", "ticketed", "resolved"], {
+    error: "Status must be message, ticketed, or resolved.",
+  }),
+});
+
+export type UpdateTicketStatusInput = z.input<typeof updateTicketStatusSchema>;
+
+interface TicketInsert {
+  channel: TicketChannel;
+  subject: string;
+  body: string;
+  priority: TicketPriority;
+  status: TicketStatus;
+  requester_id: string;
+  assignee_id: string | null;
+}
+
+const ALLOWED_TRANSITIONS: Record<TicketStatus, readonly TicketStatus[]> = {
+  message: ["ticketed", "resolved"],
+  ticketed: ["resolved"],
+  resolved: [],
+};
+
+function toClientError(code: string | undefined, fallback: string): string {
+  if (code === "23502") {
+    return "A ticket code could not be generated. Apply the ticket code migrations and try again.";
+  }
+  if (code === "23505") {
+    return "That ticket code is already in use. Please try again.";
+  }
+  if (code === "23503") {
+    return "Requester or assignee does not match an existing staff member.";
+  }
+  if (code === "23514") {
+    return "Ticket values do not match the allowed options.";
+  }
+  if (code === "22P02") {
+    return "That ticket reference is not valid.";
+  }
+  return fallback;
 }
 
 export async function createTicket(
   input: CreateTicketInput,
-): Promise<CreateTicketResult> {
-  // Server Actions are a public endpoint, so validate the payload before it reaches the database.
+): Promise<TicketActionResult> {
   const parsed = createTicketSchema.safeParse(input);
 
   if (!parsed.success) {
@@ -70,54 +108,114 @@ export async function createTicket(
     };
   }
 
-  const ticket = parsed.data;
+  const payload: TicketInsert = { ...parsed.data };
 
   try {
-    const { error } = await supabase.from("tickets").insert({
-      msg_code: ticket.msg_code,
-      ticket_code: ticket.ticket_code,
-      channel: ticket.channel,
-      subject: ticket.subject,
-      body: ticket.body,
-      priority: ticket.priority,
-      status: ticket.status,
-      requester_id: ticket.requester_id,
-      assignee_id: ticket.assignee_id,
-    });
+    const { data, error } = await supabase
+      .from("tickets")
+      .insert(payload)
+      .select(TICKET_COLUMNS)
+      .single<TicketCodes>();
 
     if (error) {
       console.error("Failed to create ticket:", error.code, error.message);
-
-      // tickets_msg_code_key / tickets_ticket_code_key
-      if (error.code === "23505") {
-        return {
-          success: false,
-          error:
-            "A ticket with this message code or ticket code already exists.",
-        };
-      }
-      // tickets_requester_id_fkey / tickets_assignee_id_fkey
-      if (error.code === "23503") {
-        return {
-          success: false,
-          error:
-            "Requester or assignee does not match an existing staff member.",
-        };
-      }
-      // tickets_channel_check / tickets_priority_check / tickets_status_check
-      if (error.code === "23514") {
-        return {
-          success: false,
-          error: "Ticket values do not match the allowed options.",
-        };
-      }
-      return { success: false, error: "Ticket could not be created." };
+      return {
+        success: false,
+        error: toClientError(error.code, "Ticket could not be created."),
+      };
     }
+
+    revalidatePath("/");
+    return { success: true, ticket: data };
   } catch (err) {
     console.error("Failed to create ticket:", err);
     return { success: false, error: "Ticket could not be created." };
   }
+}
 
-  revalidatePath("/");
-  return { success: true };
+export async function updateTicketStatus(
+  input: UpdateTicketStatusInput,
+): Promise<TicketActionResult> {
+  const parsed = updateTicketStatusSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: parsed.error.issues[0]?.message ?? "Invalid status update.",
+    };
+  }
+
+  const { ticket_id, status } = parsed.data;
+
+  try {
+    const { data: current, error: readError } = await supabase
+      .from("tickets")
+      .select(TICKET_COLUMNS)
+      .eq("id", ticket_id)
+      .maybeSingle<TicketCodes>();
+
+    if (readError) {
+      console.error(
+        "Failed to load ticket:",
+        readError.code,
+        readError.message,
+      );
+      return {
+        success: false,
+        error: toClientError(readError.code, "Ticket could not be loaded."),
+      };
+    }
+
+    if (!current) {
+      return { success: false, error: "Ticket was not found." };
+    }
+
+    if (current.status === status) {
+      return { success: true, ticket: current };
+    }
+
+    if (!ALLOWED_TRANSITIONS[current.status].includes(status)) {
+      return {
+        success: false,
+        error: `A ${current.status} item cannot move to ${status}.`,
+      };
+    }
+
+    const { data: updated, error: updateError } = await supabase
+      .from("tickets")
+      .update({ status })
+      .eq("id", ticket_id)
+      .select(TICKET_COLUMNS)
+      .single<TicketCodes>();
+
+    if (updateError) {
+      console.error(
+        "Failed to update ticket status:",
+        updateError.code,
+        updateError.message,
+      );
+      return {
+        success: false,
+        error: toClientError(updateError.code, "Ticket could not be updated."),
+      };
+    }
+
+    revalidatePath("/");
+    return { success: true, ticket: updated };
+  } catch (err) {
+    console.error("Failed to update ticket status:", err);
+    return { success: false, error: "Ticket could not be updated." };
+  }
+}
+
+export async function convertToTicket(
+  ticketId: string,
+): Promise<TicketActionResult> {
+  return updateTicketStatus({ ticket_id: ticketId, status: "ticketed" });
+}
+
+export async function resolveTicket(
+  ticketId: string,
+): Promise<TicketActionResult> {
+  return updateTicketStatus({ ticket_id: ticketId, status: "resolved" });
 }

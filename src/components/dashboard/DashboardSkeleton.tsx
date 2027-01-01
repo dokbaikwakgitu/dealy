@@ -1,4 +1,3 @@
-// Flow: Static fallback for the <Suspense> boundary -> mirrors the KPI strip, two-column panels, and table while tickets stream in.
 export function DashboardSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-busy="true" aria-live="polite">

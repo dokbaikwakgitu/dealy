@@ -9,7 +9,6 @@ interface NavItem {
   active?: boolean;
 }
 
-// Flow: Static navigation config -> Overview links home; the remaining destinations stay as visual placeholders until those routes exist.
 const NAV_ITEMS: NavItem[] = [
   { label: "Overview", icon: "dashboard", href: "/", active: true },
   { label: "Message Queue", icon: "forum" },

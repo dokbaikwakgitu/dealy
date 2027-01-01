@@ -6,14 +6,16 @@
 - Language: TypeScript (strict mode).
 - Styling: Tailwind CSS.
   Database: Supabase (PostgreSQL) using the official `@supabase/supabase-js` client with Row Level Security (RLS) enabled (no raw concatenated SQL).
+- UI primitives: Always prefer `shadcn/ui` components from `src/components/ui/` (Button, Dialog, Input, Select, Label, Alert, Badge, Table, etc.) over custom-styled HTML elements. Add missing primitives with the shadcn CLI (`npx shadcn@latest add <component>`), and never hand-roll dialogs, focus traps, or backdrop/close handling.
 - Imports: Always use the `@/*` path alias instead of relative `../../` paths.
+- Do NOT write comments in code files (`//`, `/* */`, or JSX `{/* */}`). Keep code clean and self-explanatory—no flow comments, explanations, or dead commented-out code.
 
 ### TypeScript Standards
 
 - Never use `any`. Use explicit `interface` or `type` definitions (prefer `unknown` + narrowing when handling dynamic input).
 - Share domain types under `src/types/` (e.g., `Ticket`, `TicketPriority`, `TicketCategory`).
 - Validate all external/API and AI outputs at runtime (e.g., with Zod) before saving to the database.
--Always use Zod schemas to validate all Server Action inputs instead of manual if-checks.
+  -Always use Zod schemas to validate all Server Action inputs instead of manual if-checks.
 
 ### Next.js & Caching
 
@@ -29,3 +31,4 @@
 
 - Keep functions small, single-purpose, and readable.
 - Handle errors explicitly with clear, safe messages returned to the client.
+- Always keep 1 React component per file. Extract helper/sub-components into their own file in `src/components/` and import them.

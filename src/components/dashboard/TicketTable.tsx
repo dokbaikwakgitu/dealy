@@ -3,13 +3,13 @@ import {
   PriorityBadge,
   StatusBadge,
 } from "@/components/dashboard/TicketBadges";
+import { TicketStatusActions } from "@/components/dashboard/TicketStatusActions";
 import { formatShortDate } from "@/lib/format";
 import type { Ticket } from "@/types";
 
 const TH_CLASS =
   "px-4 py-3 text-xs font-semibold uppercase tracking-wide text-on-surface-variant";
 
-// Flow: All tickets -> reference-style table with ticket code, subject, channel, priority, status, and created date.
 export function TicketTable({ tickets }: { tickets: Ticket[] }) {
   return (
     <section className="flex flex-col gap-4 rounded-card border border-outline-variant bg-surface-lowest p-5 shadow-card">
@@ -49,13 +49,16 @@ export function TicketTable({ tickets }: { tickets: Ticket[] }) {
               <th scope="col" className={`${TH_CLASS} text-right`}>
                 Created
               </th>
+              <th scope="col" className={`${TH_CLASS} text-right`}>
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-outline-variant">
             {tickets.length === 0 ? (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={7}
                   className="px-4 py-8 text-center text-sm text-on-surface-variant"
                 >
                   No tickets yet. New messages will appear here.
@@ -94,6 +97,9 @@ export function TicketTable({ tickets }: { tickets: Ticket[] }) {
                   </td>
                   <td className="px-4 py-3 text-right align-top font-mono text-xs tabular-nums text-on-surface-variant">
                     {formatShortDate(ticket.created_at)}
+                  </td>
+                  <td className="px-4 py-3 align-top">
+                    <TicketStatusActions ticket={ticket} />
                   </td>
                 </tr>
               ))

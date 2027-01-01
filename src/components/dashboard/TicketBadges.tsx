@@ -1,14 +1,13 @@
+import { STATUS_LABELS } from "@/lib/constants";
 import type { TicketChannel, TicketPriority, TicketStatus } from "@/types";
-
-// Flow: Map ticket enums -> pill styles from the design system so every badge reads consistently.
 
 const PILL_BASE =
   "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold";
 
 const STATUS_STYLES: Record<TicketStatus, string> = {
-  Queued: "bg-primary-container text-on-primary-container",
-  Ticketed: "bg-secondary-container text-on-secondary-container",
-  Resolved: "bg-status-in-container text-on-status-in-container",
+  message: "bg-primary-container text-on-primary-container",
+  ticketed: "bg-secondary-container text-on-secondary-container",
+  resolved: "bg-status-in-container text-on-status-in-container",
 };
 
 const PRIORITY_STYLES: Record<
@@ -32,7 +31,7 @@ export function StatusBadge({ status }: { status: TicketStatus }) {
         className="h-1.5 w-1.5 rounded-full bg-current"
         aria-hidden="true"
       />
-      {status}
+      {STATUS_LABELS[status]}
     </span>
   );
 }

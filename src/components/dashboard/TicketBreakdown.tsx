@@ -17,7 +17,7 @@ const CHANNEL_BARS: Record<TicketChannel, string> = {
 
 export function TicketBreakdown({ stats }: { stats: TicketStats }) {
   const statusRows: BreakdownRow[] = [
-    { label: "Queued", value: stats.queued, barClassName: "bg-primary" },
+    { label: "Messages", value: stats.messages, barClassName: "bg-primary" },
     { label: "Ticketed", value: stats.ticketed, barClassName: "bg-secondary" },
     { label: "Resolved", value: stats.resolved, barClassName: "bg-tertiary" },
   ];

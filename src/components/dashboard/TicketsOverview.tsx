@@ -8,8 +8,8 @@ import { sortQueueTickets, summarizeTickets } from "@/lib/ticket-stats";
 export async function TicketsOverview() {
   const tickets = await getTickets();
   const stats = summarizeTickets(tickets);
-  const queuedTickets = sortQueueTickets(
-    tickets.filter((ticket) => ticket.status === "Queued"),
+  const messageTickets = sortQueueTickets(
+    tickets.filter((ticket) => ticket.status === "message"),
   );
 
   return (
@@ -18,7 +18,7 @@ export async function TicketsOverview() {
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
         <div className="min-w-0 xl:col-span-7">
-          <TicketQueue tickets={queuedTickets} />
+          <TicketQueue tickets={messageTickets} />
         </div>
         <div className="min-w-0 xl:col-span-5">
           <TicketBreakdown stats={stats} />

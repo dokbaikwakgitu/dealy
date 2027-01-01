@@ -1,5 +1,6 @@
 import { Icon } from "@/components/Icon";
 import { PriorityBadge } from "@/components/dashboard/TicketBadges";
+import { TicketStatusActions } from "@/components/dashboard/TicketStatusActions";
 import { formatRelativeTime } from "@/lib/format";
 import type { Ticket } from "@/types";
 
@@ -64,9 +65,7 @@ export function TicketQueue({ tickets }: { tickets: Ticket[] }) {
                   <span className="font-mono text-xs text-on-surface-variant">
                     {ticket.ticket_code ?? "No ticket code yet"}
                   </span>
-                  <span className="inline-flex items-center rounded-full bg-surface-container px-3 py-1 text-xs font-semibold text-on-surface-variant">
-                    Awaiting ticket
-                  </span>
+                  <TicketStatusActions ticket={ticket} />
                 </footer>
               </article>
             </li>

@@ -14,8 +14,8 @@ export function KpiStrip({ stats }: { stats: TicketStats }) {
       className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4"
     >
       <KpiCard
-        label="Ticket Queue"
-        value={stats.queued}
+        label="Message Queue"
+        value={stats.messages}
         icon="inbox"
         iconClassName="text-primary"
         hint={`${stats.ticketed} ticketed`}
