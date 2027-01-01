@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northgate IT — Message &amp; Ticket Triage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2ca5e70c0adec377===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-in': '#005C45',
+        'on-status-in': '#FFFFFF',
+        'status-in-container': '#D1FAE5',
+        'on-status-in-container': '#003829',
+        'status-out': '#B45309',
+        'on-status-out': '#FFFFFF',
+        'status-out-container': '#FEF3C7',
+        'on-status-out-container': '#78350F',
+        'light-primary': '#9F1239',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFE4E8',
+        'light-on-primary-container': '#670020',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#005C45',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D1FAE5',
+        'light-on-tertiary-container': '#003829',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#ECECEE',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#27272A',
+        'light-inverse-on-surface': '#FAFAFA',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFE4E8',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#E0F2FE',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#00513C',
+        'dark-on-tertiary-container': '#D1FAE5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121214',
+        'dark-on-background': '#F4F4F5',
+        'dark-surface': '#121214',
+        'dark-surface-dim': '#121214',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#323238',
+        'dark-on-surface': '#F4F4F5',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#F4F4F5',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#9F1239',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Left Sidebar (Shell Parity) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-xl lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-2xl">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Northgate IT</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Helpdesk Ops</p>
+            </div>
+          </div>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Primary navigation" class="hidden lg:flex flex-col gap-gutter-xs">
+          <a href="../it-helpdesk-dashboard/ITHelpdeskDashboard.html" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+          <a href="../message-queue/MessageQueue.html" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-lg">Message Queue</span>
+            </span>
+            <span id="nav-queue-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+          <a href="../asset-table/AssetTable.html" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span>
+              <span data-design-text-token="label-lg">Asset Table</span>
+            </span>
+          </a>
+          <a href="../duplication-log/DuplicationLog.html" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-lg">Duplication Log</span>
+            </span>
+          </a>
+          <a href="../staff-directory/StaffDirectory.html" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg">Staff Directory</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">AR</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Alex Rivera</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">NG-1004 · Lead IT</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Triage Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-xl lg:p-page-margin flex flex-col gap-gutter-2xl max-w-[1440px]">
+
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Message &amp; Ticket Triage</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Inspect incoming Slack, email, and walk-up requests, verify requester staff IDs, and convert messages into tracked tickets.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter queue by channel">
+            <button type="button" data-channel-filter="all" class="channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">All Channels</span>
+            </button>
+            <button type="button" data-channel-filter="Slack" class="channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+              <span data-design-text-token="label-sm">Slack</span>
+            </button>
+            <button type="button" data-channel-filter="Email" class="channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+              <span data-design-text-token="label-sm">Email</span>
+            </button>
+            <button type="button" data-channel-filter="Walk-up" class="channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+              <span data-design-text-token="label-sm">Walk-up</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Split-Pane Triage Layout -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-2xl items-start">
+
+        <!-- Left Pane: Message List (5/12) -->
+        <section aria-label="Incoming messages" class="xl:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Incoming Queue</h2>
+            <span id="triage-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 pending · 1 ticketed</span>
+          </div>
+          <div id="triage-message-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated via script -->
+          </div>
+        </section>
+
+        <!-- Right Pane: Split Inspector & Ticket Conversion Form (7/12) -->
+        <section aria-label="Message inspector and ticket conversion" class="xl:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-2xl shadow-sm flex flex-col gap-gutter-xl">
+          <div id="inspector-header" class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="ins-msg-id" class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">MSG-401</span>
+                <span id="ins-status-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Urgent</span>
+              </div>
+              <h2 id="ins-subject" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Okta MFA reset after phone upgrade</h2>
+            </div>
+            <span id="ins-time" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4m ago · Slack</span>
+          </div>
+
+          <!-- Requester & Staff Verification Card -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Requester</p>
+              <p id="ins-sender" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Prof. Elena Vance</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Staff ID Number</p>
+              <p id="ins-staff-id" class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">NG-2084</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Company Email</p>
+              <p id="ins-email" class="font-mono text-mono-sm text-light-on-surface-variant break-all" data-design-text-token="mono-sm">e.vance@northgate.edu</p>
+            </div>
+          </div>
+
+          <!-- Message Body -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Message Content</h3>
+            <p id="ins-body" class="font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed" data-design-text-token="body-md">
+              Switched phones over the weekend and cannot approve Okta push prompts for campus VPN.
+            </p>
+          </div>
+
+          <!-- Ticket Conversion Form -->
+          <form id="ticket-convert-form" class="flex flex-col gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ticket Priority</span>
+                <select id="ins-priority" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                  <option value="Urgent">P1 — Urgent (Walk-up / Access Blocked)</option>
+                  <option value="Normal">P2 — Normal (Standard SLA)</option>
+                  <option value="Low">P3 — Low (Scheduled)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Assign Specialist</span>
+                <select id="ins-assignee" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                  <option value="Alex Rivera (NG-1004)">Alex Rivera (NG-1004)</option>
+                  <option value="Samir Patel (NG-1012)">Samir Patel (NG-1012)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <p id="ins-conversion-note" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Converting creates a tracked ticket and notifies the requester via company email.
+              </p>
+              <button type="submit" id="ins-convert-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="label-lg">Convert to Ticket</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('mobile-nav-toggle');
+      var sidebarNav = document.getElementById('sidebar-nav');
+      if (navToggle && sidebarNav) {
+        navToggle.addEventListener('click', function () {
+          sidebarNav.classList.toggle('hidden');
+          sidebarNav.classList.toggle('flex');
+        });
+      }
+
+      var ticketCounter = 1089;
+      var activeChannel = 'all';
+      var selectedMsgId = 'MSG-401';
+
+      var messages = [
+        { id: 'MSG-401', sender: 'Prof. Elena Vance', staffId: 'NG-2084', email: 'e.vance@northgate.edu', channel: 'Slack', time: '4m ago', subject: 'Okta MFA reset after phone upgrade', body: 'Switched phones over the weekend and cannot approve Okta push prompts for campus VPN.', urgency: 'Urgent', status: 'Queued', ticketId: null },
+        { id: 'MSG-402', sender: 'Marcus Chen', staffId: 'NG-1193', email: 'm.chen@northgate.edu', channel: 'Email', time: '12m ago', subject: 'Loaner projector HDMI adapter missing', body: 'Science Hall 204 lectern is missing the USB-C to HDMI dongle ahead of the 10:00 AM lab.', urgency: 'Normal', status: 'Queued', ticketId: null },
+        { id: 'MSG-403', sender: 'Priya Nair', staffId: 'NG-3041', email: 'p.nair@northgate.edu', channel: 'Walk-up', time: '27m ago', subject: 'MacBook Pro battery swelling', body: 'Trackpad will not click down on assigned AST-4019 laptop; requesting immediate swap.', urgency: 'Urgent', status: 'Queued', ticketId: null },
+        { id: 'MSG-404', sender: 'David Kowalski', staffId: 'NG-1850', email: 'd.kowalski@northgate.edu', channel: 'Slack', time: '41m ago', subject: 'Adobe Creative Cloud license seat', body: 'Need Acrobat Pro provisioned for Admissions temporary coordinator starting tomorrow.', urgency: 'Normal', status: 'Queued', ticketId: null },
+        { id: 'MSG-400', sender: 'Hannah Brooks', staffId: 'NG-2410', email: 'h.brooks@northgate.edu', channel: 'Email', time: '1h ago', subject: 'Classroom Wi-Fi drop in West Wing', body: 'Intermittent packet loss reported on Northgate-Secure AP-14.', urgency: 'Normal', status: 'Ticketed', ticketId: 'TKT-1088' }
+      ];
+
+      function renderQueue() {
+        var list = document.getElementById('triage-message-list');
+        var queuedCount = messages.filter(function (m) { return m.status === 'Queued'; }).length;
+        var ticketedCount = messages.filter(function (m) { return m.status === 'Ticketed'; }).length;
+        document.getElementById('nav-queue-badge').querySelector('span').textContent = String(queuedCount);
+        document.getElementById('triage-count-label').textContent = queuedCount + ' pending · ' + ticketedCount + ' ticketed';
+
+        var filtered = messages.filter(function (m) { return activeChannel === 'all' || m.channel === activeChannel; });
+        list.innerHTML = '';
+
+        filtered.forEach(function (msg) {
+          var isSelected = msg.id === selectedMsgId;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left rounded-md p-gutter-lg border transition-colors duration-state-change flex flex-col gap-gutter-xs ' +
+            (isSelected ? 'bg-light-primary-container/40 border-light-primary' : 'bg-light-surface-container-low/40 border-light-outline-variant hover:bg-light-surface-container-low');
+
+          var pill = msg.status === 'Ticketed'
+            ? '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">' + msg.ticketId + '</span>'
+            : (msg.urgency === 'Urgent'
+              ? '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Urgent</span>'
+              : '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Queued</span>');
+
+          btn.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm">' +
+              '<span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">' + msg.id + ' · ' + msg.channel + '</span>' +
+              pill +
+            '</div>' +
+            '<p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + msg.subject + '</p>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + msg.sender + ' (' + msg.staffId + ') · ' + msg.time + '</p>';
+
+          btn.addEventListener('click', function () {
+            selectedMsgId = msg.id;
+            renderQueue();
+            renderInspector();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderInspector() {
+        var msg = messages.find(function (m) { return m.id === selectedMsgId; }) || messages[0];
+        document.getElementById('ins-msg-id').textContent = msg.id;
+        document.getElementById('ins-subject').textContent = msg.subject;
+        document.getElementById('ins-time').textContent = msg.time + ' · ' + msg.channel;
+        document.getElementById('ins-sender').textContent = msg.sender;
+        document.getElementById('ins-staff-id').textContent = msg.staffId;
+        document.getElementById('ins-email').textContent = msg.email;
+        document.getElementById('ins-body').textContent = msg.body;
+        document.getElementById('ins-priority').value = msg.urgency;
+
+        var pill = document.getElementById('ins-status-pill');
+        var btn = document.getElementById('ins-convert-btn');
+        var note = document.getElementById('ins-conversion-note');
+        if (msg.status === 'Ticketed') {
+          pill.textContent = msg.ticketId;
+          pill.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          btn.disabled = true;
+          btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg cursor-not-allowed';
+          btn.querySelector('span[data-design-text-token]').textContent = 'Converted (' + msg.ticketId + ')';
+          note.textContent = 'This message has already been converted to ' + msg.ticketId + '.';
+        } else {
+          pill.textContent = msg.urgency;
+          pill.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm';
+          btn.disabled = false;
+          btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change';
+          btn.querySelector('span[data-design-text-token]').textContent = 'Convert to Ticket';
+          note.textContent = 'Converting creates a tracked ticket and notifies the requester via company email.';
+        }
+      }
+
+      document.getElementById('ticket-convert-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = messages.find(function (m) { return m.id === selectedMsgId; });
+        if (!msg || msg.status === 'Ticketed') return;
+        msg.status = 'Ticketed';
+        msg.ticketId = 'TKT-' + ticketCounter;
+        ticketCounter += 1;
+        renderQueue();
+        renderInspector();
+      });
+
+      document.querySelectorAll('.channel-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeChannel = btn.getAttribute('data-channel-filter');
+          document.querySelectorAll('.channel-filter-btn').forEach(function (b) {
+            if (b === btn) {
+              b.className = 'channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+            } else {
+              b.className = 'channel-filter-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm';
+            }
+          });
+          renderQueue();
+        });
+      });
+
+      renderQueue();
+      renderInspector();
+    })();
+  </script>
+
+
+</body></html>
