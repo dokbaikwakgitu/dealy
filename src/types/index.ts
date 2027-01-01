@@ -29,6 +29,18 @@ export interface Ticket {
   created_at: string;
 }
 
+export interface TicketStaffSummary {
+  id: string;
+  staff_id: string;
+  full_name: string;
+  email: string;
+}
+
+export interface TicketWithStaff extends Ticket {
+  requester: TicketStaffSummary | null;
+  assignee: TicketStaffSummary | null;
+}
+
 export interface Asset {
   id: string;
   asset_tag: string; 

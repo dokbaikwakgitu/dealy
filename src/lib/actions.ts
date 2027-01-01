@@ -77,6 +77,11 @@ const ALLOWED_TRANSITIONS: Record<TicketStatus, readonly TicketStatus[]> = {
   resolved: [],
 };
 
+function revalidateTicketViews() {
+  revalidatePath("/");
+  revalidatePath("/messages");
+}
+
 function toClientError(code: string | undefined, fallback: string): string {
   if (code === "23502") {
     return "A ticket code could not be generated. Apply the ticket code migrations and try again.";
@@ -125,7 +130,7 @@ export async function createTicket(
       };
     }
 
-    revalidatePath("/");
+    revalidateTicketViews();
     return { success: true, ticket: data };
   } catch (err) {
     console.error("Failed to create ticket:", err);
@@ -200,7 +205,7 @@ export async function updateTicketStatus(
       };
     }
 
-    revalidatePath("/");
+    revalidateTicketViews();
     return { success: true, ticket: updated };
   } catch (err) {
     console.error("Failed to update ticket status:", err);

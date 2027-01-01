@@ -6,12 +6,11 @@ interface NavItem {
   label: string;
   icon: IconName;
   href?: string;
-  active?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Overview", icon: "dashboard", href: "/", active: true },
-  { label: "Message Queue", icon: "forum" },
+  { label: "Overview", icon: "dashboard", href: "/" },
+  { label: "Message Queue", icon: "forum", href: "/messages" },
   { label: "Asset Table", icon: "devices" },
   { label: "Duplication Log", icon: "copy" },
   { label: "Staff Directory", icon: "badge" },
@@ -23,7 +22,11 @@ const ITEM_ACTIVE = "bg-primary-container text-on-primary-container";
 const ITEM_IDLE =
   "text-on-surface-variant hover:bg-surface-low hover:text-on-surface";
 
-export function Sidebar() {
+interface SidebarProps {
+  activeHref?: string;
+}
+
+export function Sidebar({ activeHref = "/" }: SidebarProps) {
   return (
     <aside className="flex w-full shrink-0 flex-col justify-between gap-6 border-b border-outline-variant bg-surface-lowest p-5 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
       <div className="flex flex-col gap-6">
@@ -40,29 +43,35 @@ export function Sidebar() {
         </div>
 
         <nav aria-label="Primary navigation" className="flex flex-col gap-1">
-          {NAV_ITEMS.map((item) =>
-            item.href ? (
+          {NAV_ITEMS.map((item) => {
+            if (!item.href) {
+              return (
+                <span
+                  key={item.label}
+                  aria-disabled="true"
+                  title="Coming soon"
+                  className={`${ITEM_BASE} cursor-not-allowed text-on-surface-variant/60`}
+                >
+                  <Icon name={item.icon} className="h-[18px] w-[18px]" />
+                  <span>{item.label}</span>
+                </span>
+              );
+            }
+
+            const isActive = item.href === activeHref;
+
+            return (
               <Link
                 key={item.label}
                 href={item.href}
-                aria-current={item.active ? "page" : undefined}
-                className={`${ITEM_BASE} ${item.active ? ITEM_ACTIVE : ITEM_IDLE}`}
+                aria-current={isActive ? "page" : undefined}
+                className={`${ITEM_BASE} ${isActive ? ITEM_ACTIVE : ITEM_IDLE}`}
               >
                 <Icon name={item.icon} className="h-[18px] w-[18px]" />
                 <span>{item.label}</span>
               </Link>
-            ) : (
-              <span
-                key={item.label}
-                aria-disabled="true"
-                title="Coming soon"
-                className={`${ITEM_BASE} cursor-not-allowed text-on-surface-variant/60`}
-              >
-                <Icon name={item.icon} className="h-[18px] w-[18px]" />
-                <span>{item.label}</span>
-              </span>
-            ),
-          )}
+            );
+          })}
         </nav>
       </div>
 
