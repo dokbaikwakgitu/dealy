@@ -9,7 +9,7 @@ export async function getStaff(): Promise<Staff[]> {
 
   const { data, error } = await supabase
     .from("staff")
-    .select("id, staff_id, full_name, email, role, created_at")
+    .select("id, staff_id, full_name, email, role, department, created_at")
     .order("full_name", { ascending: true });
 
   if (error) {
